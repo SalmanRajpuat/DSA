@@ -3,11 +3,11 @@ public:
     bool containsDuplicate(vector<int>& nums) {
         unordered_set<int> seenNumbers;
         
-        for (int i = 0; i < nums.size(); i++) {
-            if (seenNumbers.find(nums[i]) != seenNumbers.end()) {
+        for (int num : nums) {
+            if (seenNumbers.count(num)) {
                 return true;
             }
-            seenNumbers.insert(nums[i]);
+            seenNumbers.insert(num);
         }
         
         return false;
