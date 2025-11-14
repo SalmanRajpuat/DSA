@@ -5,8 +5,8 @@ public:
         
         bool hasVowel = false, hasConsonant = false;
         
-        // Set of vowels for easy checking
-        string vowels = "aeiouAEIOU";
+        // Set of vowels for O(1) checking
+        unordered_set<char> vowels = {'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'};
         
         for (char c : word) {
             // Check if the character is a valid alphanumeric character
@@ -15,7 +15,7 @@ public:
             }
             
             // Check if the character is a vowel
-            if (vowels.find(c) != string::npos) {
+            if (vowels.count(c)) {
                 hasVowel = true;
             }
             // Check if the character is a consonant

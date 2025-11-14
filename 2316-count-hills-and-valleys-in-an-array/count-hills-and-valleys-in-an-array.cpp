@@ -1,21 +1,18 @@
 class Solution {
 public:
     int countHillValley(vector<int>& nums) {
-        // Remove consecutive duplicates
-        vector<int> filtered;
-        filtered.push_back(nums[0]);
-        for (int i = 1; i < nums.size(); i++) {
-            if (nums[i] != nums[i - 1]) {
-                filtered.push_back(nums[i]);
-            }
-        }
-
         int count = 0;
-        for (int i = 1; i < filtered.size() - 1; i++) {
-            if (filtered[i] > filtered[i - 1] && filtered[i] > filtered[i + 1]) {
-                count++;  // hill
-            } else if (filtered[i] < filtered[i - 1] && filtered[i] < filtered[i + 1]) {
-                count++;  // valley
+        int left = nums[0];
+        
+        for (int i = 1; i < nums.size() - 1; i++) {
+            // Skip duplicates
+            if (nums[i] == nums[i + 1]) continue;
+            
+            // Check if current element is a hill or valley
+            if ((nums[i] > left && nums[i] > nums[i + 1]) || 
+                (nums[i] < left && nums[i] < nums[i + 1])) {
+                count++;
+                left = nums[i];
             }
         }
 
